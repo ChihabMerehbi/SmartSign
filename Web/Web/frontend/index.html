@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Secure Signing Portal</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- AUTH PAGE -->
+<div id="auth-page" class="auth-wrapper">
+  <div class="auth-card">
+    <div class="brand-block">
+      <h1>Secure Signing Portal</h1>
+      <p>Review and manage your requests securely.</p>
+    </div>
+
+    <!-- Choice Screen -->
+    <div id="auth-choice-section">
+      <button id="show-signup-btn" class="primary-btn">Sign Up</button>
+      <button id="show-login-btn" class="secondary-btn">Login</button>
+      <button id="google-btn" class="google-btn">
+        <svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:middle;margin-right:8px"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continue with Google
+      </button>
+      <div class="divider"><span>or</span></div>
+      <button id="show-recovery-btn" class="recovery-btn">Recover Blacklisted Account</button>
+      <p id="auth-status" class="status"></p>
+    </div>
+
+    <!-- Email Form (signup / login / recover-password) -->
+    <div id="email-form-section" class="hidden centered-section">
+      <h2 id="form-title">Authentication</h2>
+      <input type="email" id="email" placeholder="Enter your email" autocomplete="email" />
+
+      <!-- Password field with eye toggle -->
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+        <button type="button" class="eye-btn" id="toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+          <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg id="eye-off-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+      </div>
+
+      <!-- Confirm password — only shown for signup -->
+      <div class="input-group hidden" id="confirm-password-group">
+        <input type="password" id="confirm-password" placeholder="Confirm your password" autocomplete="new-password" />
+        <button type="button" class="eye-btn" id="toggle-confirm-password" tabindex="-1" aria-label="Toggle confirm password visibility">
+          <svg id="eye-icon-confirm" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg id="eye-off-icon-confirm" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+        <span id="confirm-match-icon" class="match-icon hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+      </div>
+      <p id="confirm-password-hint" class="password-hint hidden"></p>
+
+      <div class="button-row">
+        <button id="submit-auth-btn" class="primary-btn">Submit</button>
+        <button id="back-btn" class="secondary-btn">Back</button>
+      </div>
+      <button id="forgot-password-btn" class="recovery-btn hidden" style="margin-top:6px;font-size:13px;">Forgot password?</button>
+      <p id="form-status" class="status"></p>
+    </div>
+
+    <!-- Recovery Screen (mirrors iOS RecoverScreen) -->
+    <div id="recovery-choice-section" class="hidden centered-section">
+      <h2>Recover Account</h2>
+
+      <!-- Tab toggle: Email/Password vs Google -->
+      <div class="tab-toggle" id="recovery-tab-toggle">
+        <button class="tab-btn active" id="tab-email-btn">Email / Password</button>
+        <button class="tab-btn" id="tab-google-btn">Google</button>
+      </div>
+
+      <!-- Email/Password tab -->
+      <div id="recovery-email-tab">
+        <p class="info-desc">Enter your credentials and one of your backup keys to restore access.</p>
+        <input type="email" id="recovery-email" placeholder="Email" autocomplete="email" />
+        <div class="input-group">
+          <input type="password" id="recovery-password" placeholder="Password" autocomplete="current-password" />
+        </div>
+        <input type="text" id="recovery-backup-key-email" placeholder="Backup Key (e.g. ABCD-1234-EFGH)" autocomplete="off" spellcheck="false" />
+        <div class="button-row">
+          <button id="recover-password-btn" class="primary-btn">Recover</button>
+          <button id="recovery-back-btn" class="secondary-btn">Back</button>
+        </div>
+      </div>
+
+      <!-- Google tab -->
+      <div id="recovery-google-tab" class="hidden">
+        <p class="info-desc">Sign in with Google to prove your identity, then enter a backup key.</p>
+        <input type="text" id="recovery-backup-key-google" placeholder="Backup Key (e.g. ABCD-1234-EFGH)" autocomplete="off" spellcheck="false" />
+        <div class="button-row">
+          <button id="recover-google-btn" class="google-btn">
+            <svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:middle;margin-right:8px"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Sign in with Google to Recover
+          </button>
+          <button id="recovery-google-back-btn" class="secondary-btn">Back</button>
+        </div>
+      </div>
+
+      <p id="recovery-status" class="status"></p>
+    </div>
+
+    <!-- Post-recovery success screen -->
+    <div id="recovery-success-section" class="hidden centered-section">
+      <h2>Account Recovered</h2>
+      <p class="info-desc">Your account has been successfully recovered.</p>
+      <p class="info-desc">You can now <strong>log in</strong> with your credentials.</p>
+      <button id="go-signup-btn" class="primary-btn">Go to Login</button>
+    </div>
+
+    <!-- Forgot Password Screen (mirrors iOS ForgotPasswordScreen) -->
+    <div id="forgot-password-section" class="hidden centered-section">
+      <h2>Reset Password</h2>
+      <p class="info-desc">Provide your email, a backup key, and your new password.</p>
+      <input type="email" id="forgot-email" placeholder="Email" autocomplete="email" />
+      <input type="text" id="forgot-backup-key" placeholder="Backup Key (e.g. ABCD-1234-EFGH)" autocomplete="off" spellcheck="false" />
+      <div class="input-group">
+        <input type="password" id="forgot-new-password" placeholder="New Password" autocomplete="new-password" />
+      </div>
+      <div class="input-group">
+        <input type="password" id="forgot-confirm-password" placeholder="Confirm New Password" autocomplete="new-password" />
+      </div>
+      <p id="forgot-password-hint" class="password-hint"></p>
+      <div class="button-row">
+        <button id="forgot-submit-btn" class="primary-btn">Reset Password</button>
+        <button id="forgot-back-btn" class="secondary-btn">Back</button>
+      </div>
+      <p id="forgot-status" class="status"></p>
+    </div>
+
+    <!-- Post-signup verification sent screen -->
+    <div id="verification-sent-section" class="hidden centered-section">
+      <h2>Verify Your Email</h2>
+      <p class="info-desc">A verification link has been sent to:</p>
+      <p id="verification-email" class="highlight-email"></p>
+      <p class="info-desc">Please check your inbox and click the link before logging in.</p>
+      <button id="go-login-btn" class="primary-btn">Go to Login</button>
+    </div>
+
+    <!-- Backup Codes Screen — shown once on first login -->
+    <div id="backup-codes-section" class="hidden centered-section">
+      <h2>Save Your Backup Keys</h2>
+      <p class="info-desc">These 10 keys are your <strong>only</strong> way to recover your account or reset your password if your device is lost.</p>
+
+      <div class="backup-warning">
+        <span class="warning-icon">⚠️</span>
+        <span>Write them down or save them on a separate device. You will not see them again.</span>
+      </div>
+
+      <div id="backup-codes-grid" class="backup-codes-grid"></div>
+
+      <label class="backup-confirm-label" id="backup-confirm-label">
+        <input type="checkbox" id="backup-confirm-checkbox" />
+        <span>I have saved my backup keys on a separate device or written them down.</span>
+      </label>
+
+      <button id="backup-codes-continue-btn" class="primary-btn" disabled>Continue to App</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-page" class="app-layout hidden">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-header">
+        <h2>Secure Portal</h2>
+        <p>Professional signing dashboard</p>
+      </div>
+      <div class="profile-card">
+        <div id="avatar" class="avatar">U</div>
+        <h3 id="profile-username">Username</h3>
+        <p id="profile-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d2b7bfb3bbbe92b7aab3bfa2beb7fcb1bdbf">[email&#160;protected]</a></p>
+        <p id="profile-provider" class="muted">Provider</p>
+        <p id="profile-blacklist" class="blacklist-status hidden">Blacklisted</p>
+      </div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button id="lost-phone-btn" class="danger-btn">Lost my phone</button>
+      <button id="logout-btn" class="secondary-btn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1>My Requests</h1>
+        <p>Track all your submitted requests and their status.</p>
+      </div>
+    </header>
+
+    <section class="composer-card">
+      <h2>Create New Request</h2>
+      <textarea id="request-content" placeholder="Write the content that the user will sign..."></textarea>
+      <div class="button-row">
+        <button id="submit-request-btn" class="primary-btn">Submit Request</button>
+        <button id="generate-standard-btn" class="secondary-btn">Generate Standard</button>
+      </div>
+      <p id="request-status" class="status"></p>
+    </section>
+
+    <section class="requests-card">
+      <div class="requests-header">
+        <h2>Request History</h2>
+      </div>
+      <div id="requests-list" class="requests-list">
+        <div class="empty-state">No requests yet.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

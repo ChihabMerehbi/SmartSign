@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tab_pending" type="id" />
+    <item name="tab_history" type="id" />
+    <item name="tab_profile" type="id" />
+</resources>

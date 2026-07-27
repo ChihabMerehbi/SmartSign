@@ -1,0 +1,62 @@
+# --- Secrets & Certificates (CRITICAL - do not remove these lines) ---
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+*.csr
+*.p7m
+*.p7b
+*.jks
+*.keystore
+.env
+.env.*
+secrets.json
+appsettings.Secrets.json
+*private*
+*secret*
+
+# --- Python / FastAPI ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.sqlite3
+*.db
+.pytest_cache/
+
+# --- Android / Kotlin ---
+*.iml
+.gradle/
+/local.properties
+/.idea/
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# --- iOS / Swift ---
+build/
+DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+Pods/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# --- Node (if web approval portal uses it) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# --- OS / Editor junk ---
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

@@ -1,0 +1,19 @@
+<resources>
+    <style name="Base.Theme.SecureSigningPortal" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Kill ALL elevation tinting — this is what causes the grey card wash -->
+        <item name="elevationOverlayEnabled">false</item>
+
+        <!-- Pure white surfaces, no tint whatsoever -->
+        <item name="colorSurface">@color/white</item>
+        <item name="colorSurfaceVariant">@color/white</item>
+
+
+        <!-- App background stays light grey as designed -->
+        <item name="android:windowBackground">@color/surface</item>
+
+    </style>
+
+    <style name="Theme.SecureSigningPortal" parent="Base.Theme.SecureSigningPortal"/>
+
+</resources>
