@@ -2,6 +2,8 @@
 *.pfx
 *.p12
 *.pem
+!Web/backend/Fyp54-CA.pem
+!Android/app/src/main/res/raw/rootca.pem
 *.key
 *.crt
 *.cer
